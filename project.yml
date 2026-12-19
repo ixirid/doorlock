@@ -1,0 +1,35 @@
+name: DoorLock
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DoorLock:
+    type: application
+    platform: iOS
+    sources: [DoorLock]
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Дверь PRIV
+        NSFaceIDUsageDescription: Для открытия двери
+        NFCReaderUsageDescription: Для открытия двери картой
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: Config/DoorLock.entitlements
+      properties:
+        application-identifier: ABCDE12345.com.example.doorlock.priv
+        com.apple.developer.team-identifier: ABCDE12345
+        com.apple.developer.nfc.readersession.formats: [TAG, NDEF]
+        com.apple.nfcd.hwmanager: true
+        com.apple.private.security.no-sandbox: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.doorlock.priv
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
